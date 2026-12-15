@@ -26,8 +26,12 @@ for arg in "$@"; do
 done
 
 generate_fixture() {
-  local path="$1" lines="$2"
-  if [ "$lines" -eq 0 ]; then
+  local path="$1" lines="$2" binary="${3:-false}"
+  if [ "$binary" = "true" ]; then
+    # A PNG signature (it carries NUL bytes), then one NUL-led line per count.
+    { printf '\211PNG\r\n\032\n\000\000\000\rIHDR'
+      for ((k = 0; k < lines; k++)); do printf '\000\n'; done; } > "$path"
+  elif [ "$lines" -eq 0 ]; then
     touch "$path"
   else
     seq 1 "$lines" | awk '{print "line "NR}' > "$path"
@@ -49,10 +53,11 @@ setup_fixtures() {
     local nf j
     nf=$(jq -r ".evals[$i].fixtures // [] | length" "$evals_file")
     for ((j = 0; j < nf; j++)); do
-      local fpath flines
+      local fpath flines fbinary
       fpath=$(jq -r ".evals[$i].fixtures[$j].path" "$evals_file" | sed "s|{{FIXTURES}}|$FIXTURES|")
       flines=$(jq -r ".evals[$i].fixtures[$j].lines" "$evals_file")
-      case "$fpath" in "$FIXTURES"/*) generate_fixture "$fpath" "$flines" ;; esac
+      fbinary=$(jq -r ".evals[$i].fixtures[$j].binary // false" "$evals_file")
+      case "$fpath" in "$FIXTURES"/*) generate_fixture "$fpath" "$flines" "$fbinary" ;; esac
     done
 
     local fixture

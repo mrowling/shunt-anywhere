@@ -375,6 +375,84 @@
       },
       "expected_decision": "allow",
       "reason": "without jq the gate cannot parse its input: fail open and warn"
+    },
+    {
+      "id": 24,
+      "name": "binary-screenshot",
+      "input": {
+        "tool_input": {
+          "file_path": "{{FIXTURES}}/Screenshot 2026-12-15.png"
+        }
+      },
+      "fixtures": [
+        {
+          "path": "{{FIXTURES}}/Screenshot 2026-12-15.png",
+          "lines": 1200,
+          "binary": true
+        }
+      ],
+      "expected_decision": "allow",
+      "reason": "an image is rendered by the read tool, not counted in lines"
+    },
+    {
+      "id": 25,
+      "name": "binary-by-content",
+      "input": {
+        "tool_input": {
+          "file_path": "{{FIXTURES}}/blob.bin"
+        }
+      },
+      "fixtures": [
+        {
+          "path": "{{FIXTURES}}/blob.bin",
+          "lines": 1200,
+          "binary": true
+        }
+      ],
+      "expected_decision": "allow",
+      "reason": "NUL bytes mark a binary file whatever its name"
+    },
+    {
+      "id": 26,
+      "name": "image-by-extension",
+      "input": {
+        "tool_input": {
+          "file_path": "{{FIXTURES}}/diagram.PNG"
+        }
+      },
+      "fixtures": [
+        {
+          "path": "{{FIXTURES}}/diagram.PNG",
+          "lines": 1200
+        }
+      ],
+      "expected_decision": "allow",
+      "reason": "image extensions are skipped, case ignored"
+    },
+    {
+      "id": 27,
+      "name": "batch-binary-not-counted",
+      "input": {
+        "tool_input": {
+          "paths": [
+            "{{FIXTURES}}/half.txt",
+            "{{FIXTURES}}/shot.png"
+          ]
+        }
+      },
+      "fixtures": [
+        {
+          "path": "{{FIXTURES}}/half.txt",
+          "lines": 200
+        },
+        {
+          "path": "{{FIXTURES}}/shot.png",
+          "lines": 1200,
+          "binary": true
+        }
+      ],
+      "expected_decision": "allow",
+      "reason": "binary files add nothing to a batch total"
     }
   ]
 }

@@ -45,6 +45,15 @@ while IFS= read -r p; do
   # A path that does not resolve to a readable file is the read tool's problem,
   # not ours — including globs, which we cannot size.
   [ -f "$p" ] && [ -r "$p" ] || continue
+  # Line counts mean nothing for images, PDFs and other binary files: the read
+  # tool renders or rejects those itself, and their stray newline bytes once
+  # got screenshots refused. Skip the formats the read tools render by name,
+  # then anything with a NUL byte in its first 8 KiB (git's binary test).
+  case "$(printf '%s' "${p##*/}" | tr '[:upper:]' '[:lower:]')" in
+    *.png|*.jpg|*.jpeg|*.gif|*.webp|*.bmp|*.ico|*.tif|*.tiff|*.heic|*.avif|*.pdf) continue ;;
+  esac
+  nuls=$(head -c 8192 "$p" 2>/dev/null | LC_ALL=C tr -dc '\000' | wc -c | tr -d ' ')
+  [ "${nuls:-0}" -gt 0 ] && continue
   lines=$(wc -l < "$p" 2>/dev/null | tr -d ' ')
   case "$lines" in ''|*[!0-9]*) continue ;; esac
   total=$((total + lines))
