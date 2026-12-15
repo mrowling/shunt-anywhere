@@ -1,0 +1,24 @@
+plugins/shunt/hooks/check-file-size
+  s_9674dc37d40108::t_f4cd80e888fde1 48-56
+plugins/shunt/evals/run.sh
+  s_9674dc37d40108::t_2069a132c62651 29-34
+  s_9674dc37d40108::t_fce7263b7cb1ba 56,59-60
+plugins/shunt/evals/hook-evals.json
+  s_9674dc37d40108::t_558eeb1b5a5ce7 378-455
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "989967951a144c0bfe1d8b6353a545cb005c3a2a",
+  "prompts": {},
+  "sessions": {
+    "s_9674dc37d40108": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dfba3a4e-b0b8-4ae3-8d86-18577e2792cc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "mrowling <mitchell.rowling@farmbot.com.au>"
+    }
+  }
+}
